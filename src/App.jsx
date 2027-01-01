@@ -3,6 +3,7 @@ import { api, getToken, setToken, remember, onBusy, onAuthLost } from "./lib/api
 import { AppCtx, Cols, TextInput, Checkbox, Btn, ErrorBox, Toasts, Loading, Info, prefetch, clearLoadCache } from "./components/ui.jsx";
 import { StudentPinModal, AdminAccountModal } from "./components/AccountModals.jsx";
 import UserHeader from "./components/UserHeader.jsx";
+import InstallButton from "./components/InstallButton.jsx";
 import { BankAdmin, BankStudent } from "./tabs/Bank.jsx";
 import Individual from "./tabs/Individual.jsx";
 import Savings from "./tabs/Savings.jsx";
@@ -260,6 +261,7 @@ export default function App() {
               </div>
               <div className="who">
                 <span className="who-chip">👑 관리자</span>
+                <InstallButton variant="ghost" />
                 <Btn full={false} className="ghost" onClick={() => setPop("acc")}>
                   🔐 계정관리
                 </Btn>
@@ -285,6 +287,7 @@ export default function App() {
               <div className="login-title">로그인</div>
               <div className="login-sub">이름과 비밀번호를 입력해 주세요</div>
               <LoginForm onLogin={onLogin} />
+              <InstallButton variant="card" />
             </div>
           ) : (
             <div className="stack">

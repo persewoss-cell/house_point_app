@@ -1,6 +1,7 @@
 // 가족 화면: 탭 위 통장/정보 요약
 import React from "react";
 import { useApp, useLoad } from "./ui.jsx";
+import InstallButton from "./InstallButton.jsx";
 
 export default function UserHeader({ onLogout, onPin }) {
   const app = useApp();
@@ -34,6 +35,7 @@ export default function UserHeader({ onLogout, onPin }) {
             ↪ 로그아웃
           </button>
         </div>
+        <InstallButton variant="sum" />
       </div>
       <div className="sum-grid">
         {items.map(([ic, label, value, c, sub]) => (

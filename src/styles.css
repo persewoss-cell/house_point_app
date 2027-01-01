@@ -641,3 +641,51 @@ table.tbl.lot-tbl tbody tr.hit-row:nth-child(n) td { background: #fff7e0; }
 .vac-alert ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.25rem 1rem; }
 .vac-alert li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #7a2a33; font-size: 0.9rem; }
 .vac-alert li b { color: #b4323f; }
+
+/* ---------- 📲 앱 설치 ---------- */
+/* 로그인 첫 화면: 파스텔 카드형 버튼 */
+.install-card {
+  margin-top: 1.1rem; width: 100%; display: flex; align-items: center; gap: 0.8rem; text-align: left;
+  padding: 0.75rem 1rem; border-radius: 16px; cursor: pointer; font: inherit; color: var(--text);
+  border: 1.5px dashed var(--lav); background: linear-gradient(135deg, var(--mint-l), var(--lav-l));
+  transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
+}
+.install-card:hover { border-style: solid; border-color: var(--lav-d); box-shadow: 0 6px 16px rgba(143, 120, 234, 0.18); }
+.install-card:active { transform: scale(0.98); }
+.install-card-ic {
+  flex: 0 0 auto; width: 2.6rem; height: 2.6rem; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+  color: #fff; background: linear-gradient(135deg, var(--mint), var(--lav-d)); box-shadow: 0 3px 10px rgba(94, 200, 178, 0.35);
+}
+.install-card-txt { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.install-card-txt b { font-family: var(--font-title); font-size: 1.1rem; font-weight: 400; color: var(--lav-d); }
+.install-card-txt small { color: var(--muted); font-size: 0.8rem; }
+.install-card-go { font-size: 1.6rem; color: var(--lav-d); line-height: 1; }
+/* 관리자 상단 바 */
+.btn.install-ghost { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--lav-d); background: var(--lav-l); }
+.btn.install-ghost:hover:not(:disabled) { background: #e7e0ff; }
+/* 가족 요약 카드 */
+.sum-install {
+  width: 100%; margin-top: 0.4rem; border: 1.5px dashed rgba(255, 255, 255, 0.7); border-radius: 10px; min-height: 2.1rem;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; font: inherit; font-size: 0.8rem; font-weight: 700;
+  color: #fff; background: rgba(255, 255, 255, 0.12); cursor: pointer; transition: background 0.12s;
+}
+.sum-install:hover { background: rgba(255, 255, 255, 0.3); border-style: solid; }
+/* 설치 방법 안내 팝업 */
+.ins-guide { display: flex; flex-direction: column; gap: 0.7rem; }
+.ins-head { display: flex; align-items: center; gap: 0.8rem; padding: 0.7rem 0.9rem; border-radius: 14px; background: linear-gradient(135deg, var(--mint-l), var(--lav-l)); }
+.ins-icon { width: 3.2rem; height: 3.2rem; border-radius: 14px; box-shadow: var(--shadow); }
+.ins-title { font-family: var(--font-title); font-size: 1.15rem; }
+.ins-step { display: flex; gap: 0.7rem; align-items: flex-start; line-height: 1.55; }
+.ins-n {
+  flex: 0 0 auto; width: 1.7rem; height: 1.7rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--mint); color: #fff; font-weight: 800; font-size: 0.85rem;
+}
+.ins-key { display: inline-block; min-width: 1.5rem; padding: 0 0.35rem; border-radius: 6px; background: var(--field); border: 1px solid var(--line); text-align: center; font-weight: 700; }
+.btn.install-ghost { white-space: nowrap; }
+/* 좁은 화면: 관리자 상단 바를 두 줄로 (제목 / 버튼들) */
+@media (max-width: 640px) {
+  .topbar.admin-bar { flex-wrap: wrap; }
+  .topbar.admin-bar .brand { flex: 1 1 100%; }
+  .topbar.admin-bar .who { flex: 1 1 100%; flex-wrap: wrap; justify-content: flex-end; }
+  .topbar.admin-bar .who .btn { white-space: nowrap; }
+}
